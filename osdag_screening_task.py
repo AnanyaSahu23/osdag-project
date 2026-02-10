@@ -2,6 +2,7 @@ import xarray as xr
 import numpy as np
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
+import plotly.offline as pyo
 from plotly.subplots import make_subplots
 from node import nodes
 from element import members
@@ -193,9 +194,11 @@ def create_3d_diagram(girders_dict, diagram_type='BMD'):
 
 # Generating 3D Bending Moment Diagram
 fig_bmd_3d = create_3d_diagram(girders, diagram_type='BMD')
-fig_bmd_3d.show()
+pyo.plot(fig_bmd_3d)
+# fig_bmd_3d.show()
 
 # Create 3D SFD
 fig_sfd_3d = create_3d_diagram(girders, diagram_type='SFD')
-fig_sfd_3d.show()
+pyo.plot(fig_sfd_3d)
+# fig_sfd_3d.show()
 
